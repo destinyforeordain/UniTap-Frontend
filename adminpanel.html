@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #f3f6fc;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      padding: 20px 40px;
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #2575fc;
+      margin-bottom: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0 20px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin-right: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .btn-add {
+      background: linear-gradient(90deg, #28a745, #218838);
+      color: #fff;
+    }
+
+    .btn-add:hover {
+      background: linear-gradient(90deg, #218838, #1e7e34);
+    }
+
+    .btn-edit {
+      background: linear-gradient(90deg, #ffc107, #e0a800);
+      color: #fff;
+    }
+
+    .btn-edit:hover {
+      background: linear-gradient(90deg, #e0a800, #c69500);
+    }
+
+    .btn-delete {
+      background: linear-gradient(90deg, #dc3545, #c82333);
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      background: linear-gradient(90deg, #c82333, #bd2130);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    th {
+      background: #2575fc;
+      color: #fff;
+    }
+
+    tr:hover {
+      background: #f1f5ff;
+    }
+
+    .section-title {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #2575fc;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    🛠️ Admin Portal
+  </header>
+
+  <div class="container">
+
+    <!-- Student Management -->
+    <div class="card">
+      <h2>Manage Students</h2>
+      <input type="text" placeholder="Student Name" id="studentName">
+      <input type="number" placeholder="Initial Balance" id="studentBalance">
+      <button class="btn-add">Add Student</button>
+      <button class="btn-edit">Edit Student</button>
+      <button class="btn-delete">Delete Student</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable">
+          <!-- Students will appear here dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Shop Management -->
+    <div class="card">
+      <h2>Manage Shops</h2>
+      <input type="text" placeholder="Shop Name" id="shopName">
+      <button class="btn-add">Add Shop</button>
+      <button class="btn-edit">Edit Shop</button>
+      <button class="btn-delete">Delete Shop</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Shop Name</th>
+          </tr>
+        </thead>
+        <tbody id="shopTable">
+          <!-- Shops will appear here dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Reports & Update Balances -->
+    <div class="card">
+      <h2>Reports / Update Balances</h2>
+      <input type="text" placeholder="Student ID" id="reportStudentId">
+      <input type="number" placeholder="New Balance" id="newBalance">
+      <button class="btn-add">Update Balance</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody id="reportTable">
+          <!-- Reports will appear here -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>

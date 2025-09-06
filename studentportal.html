@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f3f6fc, #e2ebf8);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      padding: 20px 40px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #2575fc;
+      margin-bottom: 15px;
+    }
+
+    /* Balance Box */
+    .balance-box {
+      font-size: 36px;
+      font-weight: 700;
+      color: #222;
+      margin-top: 10px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Transaction Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 14px 15px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+
+    th {
+      background: #2575fc;
+      color: #fff;
+      font-weight: 500;
+      border-radius: 12px 12px 0 0;
+    }
+
+    tr:hover {
+      background: #f1f5ff;
+    }
+
+    /* Status badges */
+    .status-success {
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    .status-failed {
+      color: #dc3545;
+      font-weight: bold;
+    }
+
+    /* Instructions */
+    .instructions ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .instructions li {
+      margin: 10px 0;
+      font-size: 15px;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .instructions li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #2575fc;
+      font-weight: bold;
+    }
+
+    /* Add Transaction Button */
+    .add-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      color: #fff;
+      font-weight: 500;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .add-btn:hover {
+      background: linear-gradient(90deg, #2575fc, #6a11cb);
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    🎓 Student Portal
+  </header>
+
+  <div class="container">
+
+    <!-- Balance Section -->
+    <div class="card">
+      <h2>Account Balance</h2>
+      <div class="balance-box" id="balance">₹1,250.00</div>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="card">
+      <h2>Transaction History</h2>
+      <button class="add-btn" onclick="addTransaction()">Add Random Transaction</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Shop</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="transactionBody">
+          <!-- Transactions will appear here dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Instructions -->
+    <div class="card instructions">
+      <h2>Instructions for Payment</h2>
+      <ul>
+        <li>Tap your RFID card on the payment terminal.</li>
+        <li>Wait for the confirmation sound and message on screen.</li>
+        <li>Amount will be deducted from your wallet balance.</li>
+        <li>Check your latest transactions here anytime.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    const transactions = [];
+
+    const shops = ["Cafeteria", "Stationery", "Canteen", "Bookstore", "Library"];
+    
+    function formatDate(date) {
+      const options = { day: '2-digit', month: 'short', year: 'numeric' };
+      return date.toLocaleDateString('en-GB', options);
+    }
+
+    function addTransaction() {
+      const shop = shops[Math.floor(Math.random() * shops.length)];
+      const amount = Math.floor(Math.random() * 500) + 50;
+      const status = Math.random() > 0.2 ? "Success" : "Failed";
+      const date = new Date();
+      transactions.unshift({ date: formatDate(date), shop, amount, status });
+
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      const tbody = document.getElementById('transactionBody');
+      tbody.innerHTML = '';
+      transactions.forEach(tx => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${tx.date}</td>
+          <td>${tx.shop}</td>
+          <td>₹${tx.amount}</td>
+          <td class="${tx.status === 'Success' ? 'status-success' : 'status-failed'}">
+            ${tx.status === 'Success' ? '✅' : '❌'} ${tx.status}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  </script>
+
+</body>
+</html>
